@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-11-26)
+
+- `check.sh`: tells whether the SinkCam camera extension and a virtual microphone are installed, and how to fix what is missing
+- `start.sh` runs the check first and stops with a clear message
+- README: the three things the Mac and the iPhone need, in one table at the top of Install
+
 ## 1.0.0 (2026-11-26)
 
 - iPhone app: camera as H.264 1080p and microphone as 48 kHz mono over Wi-Fi, one Start button

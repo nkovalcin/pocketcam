@@ -29,7 +29,7 @@ pocketcam is for when Continuity Camera is not an option:
 | iPhone 8, 8 Plus or X (Continuity Camera needs an XR or newer) | ✗ | ✓ |
 | You want to read and change every line that touches your camera | ✗ | ✓ |
 
-It was written for the second row: a personal iPhone and a Mac that lives on another Apple Account. It ran in daily calls in that setup. This repository is that code, cleaned up and renamed.
+It was written for the second row: a personal iPhone and a Mac that lives on another Apple Account. It ran in daily calls in that setup, on a Mac mini with macOS 26, SinkCam and BlackHole 2ch. This repository is that code, cleaned up and renamed.
 
 ## What you get
 
@@ -43,6 +43,22 @@ It was written for the second row: a personal iPhone and a Mac that lives on ano
 The iPhone finds the Mac through Bonjour. Nothing to type, no IP addresses.
 
 ## Install
+
+Three things must be in place before the first call. pocketcam ships the code for the first one and installs the third; the second is a separate open source project you build once.
+
+| | What | Where | How to get it |
+|---|---|---|---|
+| 1 | **Pocketcam** app | iPhone | step 1 below, from this repository |
+| 2 | **SinkCam** camera extension, installed and allowed | Mac | step 2 below ([Halle/SinkCam](https://github.com/Halle/SinkCam), MIT) |
+| 3 | a **virtual microphone**: Pocketcam Mic or BlackHole 2ch | Mac | step 3 below, `./install-mic.sh` |
+
+Then check the Mac:
+
+```bash
+./check.sh
+```
+
+It marks each part ✓ or ✗ and says how to fix what is missing. `./start.sh` runs the same check first and stops with that message instead of starting into nothing.
 
 You need Xcode on the Mac and the iPhone on the same Wi-Fi as the Mac.
 
@@ -97,6 +113,7 @@ Tap **Start** on the iPhone. The two dots turn green when the Mac answers. In yo
 
 | Command | What it does |
 |---|---|
+| `./check.sh` | is the camera extension and the virtual microphone in place |
 | `./start.sh` | camera and microphone together, Ctrl-C stops both |
 | `./start.sh camera` or `./start.sh mic` | only one of them |
 | `bin/camera-bridge --camera "My Cam"` | a camera extension under another name |
