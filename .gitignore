@@ -1,0 +1,8 @@
+.DS_Store
+bin/
+build/
+DerivedData/
+ios/*.xcodeproj/
+ios/Pocketcam/Info.plist
+*.xcuserstate
+xcuserdata/

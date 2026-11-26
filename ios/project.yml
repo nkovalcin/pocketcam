@@ -1,0 +1,42 @@
+# XcodeGen spec. Generate the project with: cd ios && xcodegen
+# Signing: pass your own team and a bundle id of your own, see the README.
+name: Pocketcam
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Pocketcam:
+    type: application
+    platform: iOS
+    sources:
+      - Pocketcam
+    info:
+      path: Pocketcam/Info.plist
+      properties:
+        CFBundleDisplayName: Pocketcam
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSCameraUsageDescription: Sends the camera to your Mac on the local network.
+        NSMicrophoneUsageDescription: Sends the microphone to your Mac on the local network.
+        NSLocalNetworkUsageDescription: Finds your Mac on the local network and sends it the camera and the microphone.
+        NSBonjourServices:
+          - _pocketcam._udp
+          - _pocketmic._udp
+        UIBackgroundModes:
+          - audio
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.pocketcam
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"

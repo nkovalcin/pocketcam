@@ -1,0 +1,22 @@
+name: build
+
+on:
+  push:
+    paths-ignore: ["**.md"]
+  pull_request:
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mac tools
+        run: zsh build.sh
+      - name: Scripts
+        run: zsh -n start.sh && zsh -n install-mic.sh && plutil -lint mac/Info.plist
+      - name: iPhone app for the simulator
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen
+          xcodebuild -project Pocketcam.xcodeproj -scheme Pocketcam -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build -quiet

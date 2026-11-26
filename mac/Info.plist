@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>pocketcam.mac</string>
+    <key>CFBundleName</key>
+    <string>pocketcam</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Shows the iPhone camera in the mirror window.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Receives the camera and the microphone from your iPhone on the local network.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_pocketcam._udp</string>
+        <string>_pocketmic._udp</string>
+    </array>
+</dict>
+</plist>
